@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthLens | Fake News Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">T</span><span>TruthLens</span></div>
+    <span class="tag">AI NEWS CREDIBILITY DEMO</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">MACHINE LEARNING + NLP</p>
+      <h1>Think before you <span>share.</span></h1>
+      <p class="sub">Analyze news text for language patterns that may indicate misinformation. Use the result as a starting point—not as proof.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Analyze a news article</h2><p>Paste a headline or article excerpt below.</p></div>
+        <span class="pill">Text analysis</span>
+      </div>
+      <form method="POST">
+        <label for="article">News text</label>
+        <textarea id="article" name="article" placeholder="Paste a news headline or article text here..." required>{{ article }}</textarea>
+        <div class="form-footer">
+          <span id="char-count">0 characters</span>
+          <button type="submit">Analyze text <span>→</span></button>
+        </div>
+      </form>
+      {% if result %}
+        {% if result.error %}
+          <div class="error">{{ result.error }}</div>
+        {% else %}
+          <div class="result {{ result.status }}">
+            <div class="result-top">
+              <div><p class="eyebrow">ANALYSIS RESULT</p><h3>{{ result.label }}</h3></div>
+              <div class="confidence"><strong>{{ result.confidence }}%</strong><span>model confidence*</span></div>
+            </div>
+            <p>{{ result.description }}</p>
+            <div class="signals">
+              <strong>Text signals</strong>
+              <ul>{% for signal in result.signals %}<li>{{ signal }}</li>{% endfor %}</ul>
+            </div>
+          </div>
+        {% endif %}
+      {% endif %}
+    </section>
+    <section class="notice">
+      <strong>Important limitation</strong>
+      <p>This portfolio project uses a small illustrative sample dataset. It does not verify facts, identify original sources, or determine whether a real-world story is true. Confidence is not the probability that a claim is true. Always check multiple reliable sources.</p>
+    </section>
+    <footer>TruthLens · Student machine-learning project</footer>
+  </main>
+  <script>
+    const textarea = document.getElementById("article");
+    const counter = document.getElementById("char-count");
+    function updateCount(){ counter.textContent = textarea.value.length + " characters"; }
+    textarea.addEventListener("input", updateCount); updateCount();
+  </script>
+</body>
+</html>

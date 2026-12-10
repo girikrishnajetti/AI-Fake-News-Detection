@@ -1,0 +1,1 @@
+The CSV in this folder is a tiny illustrative training dataset for demonstrating the project workflow only. It is not a verified or representative news dataset. Replace it with a properly sourced and labelled dataset before making performance claims.
